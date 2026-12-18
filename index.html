@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Carra! ✨</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon"  type="image/x-icon" href="images (3).jpg" >/
+</head>
+<body>
+
+  <!-- Hiasan Sakura -->
+  <div class="sakura" style="left: 10%; animation-duration: 7s;">🌸</div>
+  <div class="sakura" style="left: 30%; animation-duration: 9s; animation-delay: 2s;">✨</div>
+  <div class="sakura" style="left: 55%; animation-duration: 6.5s; animation-delay: 1s;">🌸</div>
+  <div class="sakura" style="left: 80%; animation-duration: 8.5s; animation-delay: 3s;">🌸</div>
+
+  <main class="card">
+    <!-- 4 Stiker GIF di Samping -->
+    <img src="stiker1.gif" alt="Stiker Kiri Atas" class="sticker sticker-top-left" />
+    <img src="stiker2.gif" alt="Stiker Kanan Atas" class="sticker sticker-top-right" />
+    <img src="stiker3.gif" alt="Stiker Kiri Bawah" class="sticker sticker-bottom-left" />
+    <img src="stiker4.gif" alt="Stiker Kanan Bawah" class="sticker sticker-bottom-right" />
+
+    <div class="jp-badge">愛しのカーラ!</div>
+
+    <!-- Video Profil Anime -->
+    <div class="anime-frame">
+      <span class="sparkle top-right">✨</span>
+      <span class="sparkle bottom-left">💖</span>
+      <img src="images (3).jpg" alt="photoprofil">/
+      <button type="button" class="btn-mute" onclick="toggleSuara()" id="btnMute">🔇</button>
+    </div>
+
+    <h1>Happy Birthday, <span class="name-highlight">Carra</span>!</h1>
+    <p class="subtitle">Selamat Ulang Tahun! >D 🎉 Umur Nambah Satu Tahun Apa Ngk DIjual Di FJB.</p>
+
+    <div class="message-box">
+      Selamat ulang tahun! Semoga di umur yang baru ini semua impian dan <em>wishlist</em> kamu tercapai satu per satu, makin bahagia, sehat selalu, dan rezekinya lancar terus kayak karakter utama yang lagi <em>overpowered</em>. 🎂✨
+    </div>
+
+    <!-- TOMBOL MENUJU HALAMAN UI IPHONE -->
+    <a href="indexiphone.html" class="btn-surprise">🎁 Klik untuk Buka Kejutan!</a>
+  </main>
+
+  <script>
+    function toggleSuara() {
+      const video = document.getElementById('profilVideo');
+      const btn = document.getElementById('btnMute');
+      video.muted = !video.muted;
+      btn.innerText = video.muted ? '🔇' : '🔊';
+    }
+  </script>
+
+</body>
+</html>

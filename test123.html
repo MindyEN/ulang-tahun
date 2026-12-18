@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOICE CHAT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"  type="image/x-icon" href="images (3).jpg" >/
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="【オリジナルMV】ray _ BUMP OF CHICKEN - 織奏オロカ feat.TanZ cover.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TOMBOL KEMBALI -->
+<button class="back-button" onclick="window.location.href='indexiphone.html'">
+    ← Kembali
+</button>
+
+<div class="ios-notifications">
+
+    <!-- NOTIFIKASI 1 -->
+    <div class="notif-card" style="animation-delay: 0.2s;">
+
+        <div class="notif-header">
+            <span class="notif-app">💬 PESAN</span>
+            <span class="notif-time">baru saja</span>
+        </div>
+
+        <p class="notif-title">Dari Sakayori Iroha</p>
+
+        <p class="notif-body">
+            Halo Carra Chan, Namaku Sakayori Iroha,
+            Selamat Ulang Tahun mu Tahun Ini.
+            Semoga kamu bisa menjadi hebat dan semangat sepertiku!
+        </p>
+
+        <div class="audio-box">
+            <span class="audio-label">♡ VOICE MESSAGE ♡</span>
+
+            <button class="playBtn" type="button">▶</button>
+
+            <div class="audio-line">
+                <span class="progress"></span>
+            </div>
+
+            <div class="audio-time">
+                <span class="current-time">0:00</span>
+                <span class="duration">0:00</span>
+            </div>
+
+            <audio class="lagu" preload="auto">
+                <source src="./Sakayori Iroha.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+    </div>
+
+    <!-- NOTIFIKASI 2 -->
+    <div class="notif-card" style="animation-delay: 0.4s;">
+
+        <div class="notif-header">
+            <span class="notif-app">💬 PESAN</span>
+            <span class="notif-time">baru saja</span>
+        </div>
+
+        <p class="notif-title">Dari Runami Yachiyo</p>
+
+        <p class="notif-body">
+            8000... 8000 tahun, Yaoyaroo!! aku runami Yachiyo!!
+            carra-chan.. selamat ulang Tahun!!, hihi
+        </p>
+
+        <div class="audio-box">
+            <span class="audio-label">♡ VOICE MESSAGE ♡</span>
+
+            <button class="playBtn" type="button">▶</button>
+
+            <div class="audio-line">
+                <span class="progress"></span>
+            </div>
+
+            <div class="audio-time">
+                <span class="current-time">0:00</span>
+                <span class="duration">0:00</span>
+            </div>
+
+            <audio class="lagu" preload="auto">
+                <source src="./Runami Yachiyo.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+    </div>
+
+    <!-- NOTIFIKASI 3 -->
+    <div class="notif-card" style="animation-delay: 0.6s;">
+    
+        <div class="notif-header">
+            <span class="notif-app">💬 PESAN</span>
+            <span class="notif-time">baru saja</span>
+        </div>
+
+        <p class="notif-title">Dari Kaguya El Kecepatan</p>
+
+        <p class="notif-body">
+            Hei Carra-chan! Aku dengar dari Iroha Bahwa hari ini ulang tahun mu?
+            wahhh itu luar biasa! Selamat Ulang tahun, carra-chann! YEY!
+        </p>
+        
+
+        <div class="audio-box">
+            <span class="audio-label">♡ VOICE MESSAGE ♡</span>
+
+            <button class="playBtn" type="button">▶</button>
+
+            <div class="audio-line">
+                <span class="progress"></span>
+            </div>
+
+            <div class="audio-time">
+                <span class="current-time">0:00</span>
+                <span class="duration">0:00</span>
+            </div>
+
+            <audio class="lagu" preload="auto">
+                <source src="./Kaguya.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT AUDIO -->
+<script>
+
+const audioBoxes = document.querySelectorAll(".audio-box");
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(secs).padStart(2, "0")}`;
+}
+
+audioBoxes.forEach(box => {
+
+    const audio = box.querySelector(".lagu");
+    const button = box.querySelector(".playBtn");
+    const progress = box.querySelector(".progress");
+    const currentTime = box.querySelector(".current-time");
+    const duration = box.querySelector(".duration");
+
+    audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
+    });
+
+    button.addEventListener("click", async () => {
+
+        if (audio.paused) {
+
+            document.querySelectorAll(".lagu").forEach(other => {
+                if (other !== audio) {
+                    other.pause();
+                }
+            });
+
+            try {
+                await audio.play();
+            } catch (error) {
+                console.error("Gagal memutar audio:", error);
+            }
+
+        } else {
+            audio.pause();
+        }
+
+    });
+
+    audio.addEventListener("play", () => {
+        button.textContent = "Ⅱ";
+        box.classList.add("playing");
+    });
+
+    audio.addEventListener("pause", () => {
+        button.textContent = "▶";
+        box.classList.remove("playing");
+    });
+
+    audio.addEventListener("timeupdate", () => {
+
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progress.style.width = percent + "%";
+        }
+
+        currentTime.textContent = formatTime(audio.currentTime);
+
+    });
+
+    audio.addEventListener("ended", () => {
+        button.textContent = "▶";
+        box.classList.remove("playing");
+        progress.style.width = "0%";
+        currentTime.textContent = "0:00";
+        audio.currentTime = 0;
+    });
+
+    audio.addEventListener("error", () => {
+        console.error("Audio gagal dimuat:", audio.currentSrc, audio.error);
+    });
+
+});
+
+/* BACKGROUND MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+
+bgMusic.volume = 0.1;
+
+bgMusic.play().catch(() => {
+    document.addEventListener("click", function startMusic() {
+        bgMusic.play().catch(error => {
+            console.error("Background music gagal diputar:", error);
+        });
+    }, { once: true });
+});
+
+</script>
+
+</body>
+</html>
